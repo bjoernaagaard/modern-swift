@@ -10,7 +10,7 @@ agent follows each skill.
 ## Install
 
 ```bash
-npx skills add https://git.cafe/dynd/modern-swift
+npx skills add https://git.cafe/dynd/modern-swift.git
 ```
 
 ## The skills
