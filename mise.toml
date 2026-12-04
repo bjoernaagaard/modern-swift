@@ -1,0 +1,11 @@
+[tools]
+lychee = "0.24.2"
+
+[tasks.ci]
+run = '''
+case "$(uname -s)" in
+  Darwin) bash .github/check-swift.sh ;;
+  Linux) lychee --offline --include-fragments --no-progress README.md 'skills/**/*.md' ;;
+  *) echo "CI requires Linux or macOS" >&2; exit 1 ;;
+esac
+'''
