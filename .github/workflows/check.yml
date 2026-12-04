@@ -7,7 +7,7 @@ on:
 
 jobs:
   links:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON('["self-hosted", "homelab"]') }}
     steps:
       - uses: actions/checkout@v5
       - uses: lycheeverse/lychee-action@v2
@@ -16,7 +16,7 @@ jobs:
 
   swift:
     # The newest stable Xcode, which the skills are written against.
-    runs-on: xcode-27
+    runs-on: ${{ fromJSON('["self-hosted", "mini"]') }}
     env:
       BLOCKS: .build/blocks
     steps:
@@ -44,7 +44,7 @@ jobs:
           failed=0
           for file in lints/check/*.swift; do
             rule=$(sed -n 's/^\/\/ Expect: .*\[\(.*\)\].*/\1/p' "$file")
-            if ! grep -F "$(basename "$file")" <<<"$output" | grep -qF "[$rule]"; then
+            if ! grep -F "$(basename "$file")" <<<"$output" | grep -F "[$rule]" > /dev/null; then
               echo "::error file=$file::expected [$rule]"
               failed=1
             fi
