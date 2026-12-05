@@ -1,12 +1,6 @@
 ---
 name: swift-review
-description: >-
-  Review existing Swift code for correctness, data race safety, error handling, API
-  design, and maintainability, and write a prioritized report where every finding cites
-  the rule it breaks and shows the fix. Use for a review, audit, critique, grade, or check
-  of a .swift file, a package, a target, a diff, or a pull request, or when the user asks
-  what is wrong with their Swift or how to make it more modern, even if they don't say
-  "review".
+description: Review or audit Swift code, diffs, or PRs for correctness, data-race safety, error handling, API design, and maintainability with concrete fixes.
 ---
 
 # Swift review

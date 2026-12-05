@@ -1,11 +1,6 @@
 ---
 name: swift-best-practices
-description: >-
-  Write modern, correct, maintainable Swift. Use whenever you write, change, refactor,
-  debug, or explain Swift code: structs, enums, classes, actors, protocols, generics,
-  errors, async code, Sendable, SwiftUI views, Package.swift, or Swift tests. Trigger on
-  Swift, SwiftUI, SwiftPM, Xcode, .swift files, a data race error, an actor isolation
-  error, a hang, or a retain cycle, even when the user does not say "best practices".
+description: Write modern, maintainable Swift (.swift, SwiftUI, SwiftPM, structs, actors, async/Sendable, concurrency). Use whenever writing, debugging, or refactoring Swift.
 ---
 
 # Swift best practices

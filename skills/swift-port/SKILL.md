@@ -1,12 +1,6 @@
 ---
 name: swift-port
-description: >-
-  Port code from TypeScript, JavaScript, Python, or Kotlin into modern Swift that keeps
-  the original behavior: enums in place of string unions and sealed classes, optionals in
-  place of null and None, thrown error enums in place of exception hierarchies, structs
-  in place of dicts and data classes, and ported tests that prove the match. Use for
-  port, translate, convert, migrate, or rewrite requests ("rewrite this in Swift", "what
-  would this look like in Swift"), even if the user doesn't say "port".
+description: Port or translate code from TypeScript/JS/Python/Kotlin into modern Swift preserving behavior with enums, optionals, typed throws, and matching tests.
 ---
 
 # Swift port
