@@ -41,10 +41,9 @@ swift format lint --strict --recursive Sources Tests
 ```
 
 Fix a warning. Don't silence it with `@unchecked Sendable`, `nonisolated(unsafe)`,
-`try!`, or `@preconcurrency`. Inside a sandbox, such as an agent's, SwiftPM cannot start
-its own sandbox, so add `--disable-sandbox` to `swift build` and `swift test`. If the
-build still fails for lack of permissions, compile the sources with `swiftc` and the
-package's settings, and tell the user that `swift build` did not run.
+`try!`, or `@preconcurrency`. Keep the configured sandbox. If SwiftPM is blocked,
+report the failure. Where permitted, compile with `swiftc` and the package's settings.
+Report compiler-only results separately from package builds and device checks.
 
 A target needs the settings below before the concurrency rules in section 5 are true.
 Xcode calls the two upcoming features "Approachable Concurrency". With Swift 6.4 tools,

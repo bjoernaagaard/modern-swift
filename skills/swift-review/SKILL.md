@@ -38,11 +38,12 @@ a hang or a data race.
 
 ## 2. Run the tools first, if you can
 
-Run the commands below from the package root, and fold the results into the report. The
+In a trusted checkout, run only authorized checks from the package root. Record each
+exit status before summarizing diagnostics. If blocked, flag runtime behavior as unverified. The
 tools find the mechanical problems, so you can spend your attention on design.
 
 ```bash
-swift build 2>&1 | grep -E "warning|error"
+swift build
 swift format lint --recursive Sources Tests
 swift test
 ```
