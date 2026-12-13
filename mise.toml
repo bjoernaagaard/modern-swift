@@ -2,6 +2,7 @@
 lychee = "0.24.2"
 
 [tasks.ci]
+description = "Run platform CI checks (Swift compile/lint on macOS, offline link check on Linux)"
 run = '''
 case "$(uname -s)" in
   Darwin) bash .github/check-swift.sh ;;
