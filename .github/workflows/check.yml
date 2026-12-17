@@ -5,21 +5,31 @@ on:
     branches: [main]
   pull_request:
 
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   links:
-    runs-on: ${{ fromJSON('["self-hosted", "homelab"]') }}
+    runs-on: [self-hosted, Linux, X64]
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
-      - run: mise trust --quiet && mise install --yes
-      - run: mise run ci
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: hk check --all
 
   swift:
     # The newest stable Xcode, which the skills are written against.
-    runs-on: ${{ fromJSON('["self-hosted", "mini"]') }}
+    runs-on: [self-hosted, macOS, ARM64]
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v5
-      - uses: maxim-lobanov/setup-xcode@v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1
         with:
           xcode-version: latest-stable
-      - run: mise trust --quiet && mise install --yes
-      - run: mise run ci
+      - run: bash .github/check-swift.sh

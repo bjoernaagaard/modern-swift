@@ -1,0 +1,19 @@
+amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
+
+steps {
+  ["lychee"] = (Builtins.lychee) {
+    glob = List("README.md", "skills/**/*.md")
+    check = (super.check) {
+      command = "lychee --offline --include-fragments --no-progress {{files}}"
+    }
+  }
+  ["jactionlint"] = Builtins.jactionlint
+}
+
+hooks {
+  ["pre-commit"] {
+    fix = true
+    stash = "git"
+  }
+}
