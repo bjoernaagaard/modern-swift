@@ -142,6 +142,15 @@ swift build
 swift format lint --recursive check
 ```
 
+## Checks
+
+There is no forge CI. Run `hk install` once, and `git push` then runs the full gate,
+`hk check --all`, through the `pre-push` hook. `hk check --all --profile '!ci'` skips the
+slow steps. The `swift` step runs `.github/check-swift.sh`, which runs the lint checks above,
+builds the examples and compiles every Swift block in the skills. It needs Xcode, so it
+runs only on macOS and is skipped when you push from Linux. `ci-contract.pkl` fails any
+workflow job that runs on a self-hosted runner.
+
 ## Evals
 
 An eval is a task for an agent, with one grader file for each behavior the result should

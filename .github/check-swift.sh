@@ -8,7 +8,7 @@ echo "Swift $actual"
 for doc in README.md skills/swift-best-practices/SKILL.md; do
   stated=$(sed -n 's/^The rules\( below\)\{0,1\} describe Swift \([0-9.]*\) .*/\2/p' "$doc")
   if [ "$stated" != "$actual" ]; then
-    echo "::error file=$doc::describes Swift $stated, but CI runs Swift $actual"
+    echo "::error file=$doc::describes Swift $stated, but the toolchain is Swift $actual"
     exit 1
   fi
 done
