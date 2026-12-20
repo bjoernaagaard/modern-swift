@@ -1,0 +1,16 @@
+{
+  "$schema": "https://t3.codes/schema/t3.json",
+  "iconPath": "assets/icon.svg",
+  "scripts": [
+    {
+      "name": "Validate skills",
+      "command": "printf '%s\\n' skills/*/ | xargs -n1 uvx --from skills-ref==0.1.1 agentskills validate",
+      "icon": "lint"
+    },
+    {
+      "name": "Check Swift examples (macOS)",
+      "command": "bash .github/check-swift.sh",
+      "icon": "test"
+    }
+  ]
+}
