@@ -1,0 +1,4 @@
+# GitHub-hosted Xcode 27 arm64 runner (GA Oct 2026); not yet in actionlint v1.7.12's built-in list.
+self-hosted-runner:
+  labels:
+    - xcode-27

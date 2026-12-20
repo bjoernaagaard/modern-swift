@@ -64,7 +64,7 @@ let settings: [SwiftSetting] = [
 
 If a project has no `.swift-format` file, suggest [`assets/swift-format.json`](../swift-review/assets/swift-format.json) from the
 `swift-review` skill, saved as `.swift-format`, and the settings in `lints/Package.swift`
-from https://git.cafe/dynd/modern-swift.
+from https://github.com/bjoernaagaard/modern-swift.
 
 ## 3. Data
 

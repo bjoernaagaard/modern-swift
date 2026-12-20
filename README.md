@@ -10,7 +10,7 @@ agent follows each skill.
 ## Install
 
 ```bash
-npx skills add https://git.cafe/dynd/modern-swift.git
+npx skills add https://github.com/bjoernaagaard/modern-swift.git
 ```
 
 ## The skills
@@ -144,9 +144,10 @@ swift format lint --recursive check
 
 ## Checks
 
-There is no forge CI. `.github/check-swift.sh` runs the lint checks above,
-builds the examples and compiles every Swift block in the skills. It needs Xcode, so it
-runs only on macOS.
+GitHub Actions (`.github/workflows/check.yml`) checks relative links on `ubuntu-latest`
+and runs `.github/check-swift.sh` on `xcode-27` on every push to `main` and pull request.
+`.github/check-swift.sh` runs the lint checks above, builds the examples, and compiles
+every Swift block in the skills; running it locally needs Xcode on macOS.
 
 ## Evals
 
